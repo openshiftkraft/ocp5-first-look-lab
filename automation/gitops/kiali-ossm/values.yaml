@@ -14,7 +14,8 @@ tempo:
 istio:
   namespace: istio-system
   cniNamespace: istio-cni
-  revision: default-v1-31-1
+  version: v1.31.4
+  revision: default-v1-31-4
   gatewayServiceType: ClusterIP
 
 s4:
