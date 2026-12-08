@@ -13,7 +13,7 @@ spec:
   - ReadWriteOnce
   resources:
     requests:
-      storage: 1Gi
+      storage: {{ .Values.s4.storageSize }}
 ---
 apiVersion: v1
 kind: ConfigMap

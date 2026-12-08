@@ -8,13 +8,16 @@ operators:
 tempo:
   operatorNamespace: openshift-tempo-operator
   namespace: tempo
+  # Trace retention. The operator default (48h) fills the 1Gi s4 volume within a week.
+  retention: 24h
   subscription:
-    source: redhat-operators-v422
+    source: redhat-operators
 
 istio:
   namespace: istio-system
   cniNamespace: istio-cni
-  revision: default-v1-31-1
+  version: v1.31.4
+  revision: default-v1-31-4
   gatewayServiceType: ClusterIP
 
 s4:
@@ -23,6 +26,8 @@ s4:
   endpoint: "http://s4:7480"
   tempoSecretName: tempostack-dev-s4
   bucketName: default
+  # Size of the s4 volume that holds Tempo's traces
+  storageSize: 4Gi
 
 addons:
   prometheus: true
