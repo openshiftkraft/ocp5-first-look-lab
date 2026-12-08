@@ -8,6 +8,9 @@ metadata:
     argocd.argoproj.io/sync-wave: "-1"
 spec:
   storageSize: 1Gi
+  retention:
+    global:
+      traces: {{ .Values.tempo.retention }}
   storage:
     secret:
       type: s3
